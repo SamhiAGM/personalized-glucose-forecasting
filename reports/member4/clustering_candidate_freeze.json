@@ -1,0 +1,94 @@
+{
+  "plan": {
+    "scope": "Exploratory full-development descriptive participant clustering, separately per dataset",
+    "primary_features": {
+      "shanghai": [
+        "mean_glucose_mg_dl",
+        "sd_glucose_mg_dl",
+        "mean_absolute_change_15min_mg_dl",
+        "day_minus_night_glucose_mg_dl"
+      ],
+      "cgmacros": [
+        "mean_glucose_mg_dl",
+        "sd_glucose_mg_dl",
+        "day_minus_night_glucose_mg_dl"
+      ]
+    },
+    "expected_participants": {
+      "shanghai": 80,
+      "cgmacros": 35
+    },
+    "imputation": "none; use the previously eligible complete-case participant tables; fail on new missing/nonfinite values",
+    "scaling": "StandardScaler with_mean=true, with_std=true, ddof=0; fit separately on all eligible development participants, equal weight per participant",
+    "redundancy": "Preserve earlier documented refinement: exclude CV/IQR from primary; omit CGMacros change magnitude due to r>0.90 with SD. No additional feature selection during candidate scoring.",
+    "candidate_k": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "kmeans": {
+      "init": "k-means++",
+      "n_init": 50,
+      "random_state": 42,
+      "max_iter": 300,
+      "tol": 0.0001,
+      "algorithm": "lloyd"
+    },
+    "agglomerative": {
+      "linkage": "ward",
+      "metric": "euclidean",
+      "connectivity": null,
+      "compute_full_tree": true
+    },
+    "small_cluster_rule": "warn when any cluster has fewer than max(3, ceil(0.05 * n_eligible)) participants; retain the candidate and all scores",
+    "small_cluster_thresholds": {
+      "shanghai": 4,
+      "cgmacros": 3
+    },
+    "imbalance_warning": "warn if largest cluster exceeds 90% of eligible participants",
+    "metrics": {
+      "silhouette": "Euclidean on complete standardized participant matrix; higher better",
+      "davies_bouldin": "standardized matrix; lower better",
+      "inertia": "K-Means only; supplementary within-dataset evidence; not compared across datasets"
+    },
+    "preliminary_reasoning": "Show a silhouette/DBI Pareto frontier among valid non-small/non-imbalanced candidates. Identify the simplest k on that frontier as a preliminary review anchor, preserving all frontier alternatives. If none pass warnings, recommend no candidate. Do not declare a final configuration before stability analysis.",
+    "weak_separation_flag": "silhouette < 0.25; exploratory descriptive heuristic, not a universal cutoff or significance test",
+    "predictive_folds": "preserve assignments; no new train/test row split; scores here are descriptive, not predictive cross-validation",
+    "excluded_inputs": [
+      "participant_id",
+      "target_glucose_30min",
+      "predictions",
+      "prediction_errors",
+      "clinical_variables",
+      "meal_secondary_features",
+      "coverage_metrics"
+    ],
+    "stability_status": "not assessed in this step",
+    "final_test": "locked and excluded"
+  },
+  "input_sha256": {
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\reports\\member4\\clustering_candidate_plan.json": "14bf788578a7ffb24222bea868be5ebc68c41ba74b848fe368e05737570c3c6c",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\reports\\member4\\participant_summary_evidence.json": "4d78d3c33dd6ca6e12e5dde6037dfaa9a0486bef2dc905b8585277e6b341db5a",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\reports\\member4\\clustering_feature_plan.json": "c66034013d2b0697558527a4012fcbbcdf198dc5ab69e5f7edfd25bf7fa8029d",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\reports\\member4\\clustering_redundancy_refinement.json": "aaa9492cfec39f107c15f54f9417be3792f124ae9e8b4c063e9dead11c1e374a",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\notebooks\\member4\\compare_clustering.py": "79447c289f71641d212d0d555eccc464aa6c623148beff79f0aaab8646e32cb6",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\shanghai_primary_features.local.csv": "dd0ff62a31d9c63b3d6f7b1124cb5fe29eef226080ed7a354b14cc560e7157d4",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\shanghai_coverage_exclusions.local.csv": "6e4e4b82c2c6a83298550a53f8b95872c22ed4ec954bf6f7f466427b16afd2be",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\reports\\modeling\\shanghai_split.csv": "b60e9d17843002765564bdec4f801f15439351734ab74cedcd63aeb669bdf221",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\reports\\modeling\\shanghai_development_folds.csv": "7962ba153d3bc365870fcd80680d78a61093adc3b12ae57e6025d0fd386c568e",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\cgmacros_primary_features.local.csv": "891734964f99d4e0b4cfdb9c22cac9811a63fd7fa00c09f36169130ab033ff19",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\cgmacros_coverage_exclusions.local.csv": "1c0bb8d31fd7d75ba5eadaaeb4984f74030d597247cffef305251fe4786a6930",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\reports\\modeling\\cgmacros_split.csv": "5b7eb0f3668bce250cf02d8ae63c980ad8269064236f107cc55accce8d438659",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\reports\\modeling\\cgmacros_development_folds.csv": "0b636db2c567f25a5978b24498e5d3a07688dc6ef276a374fbe07990636829e9"
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "python": "3.13.15",
+  "fits_performed": 0
+}

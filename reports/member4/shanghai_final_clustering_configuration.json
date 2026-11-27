@@ -1,0 +1,93 @@
+{
+  "dataset": "shanghai",
+  "selected_candidate_id": "shanghai_kmeans_k2",
+  "descriptive_reference_candidate_id": "shanghai_kmeans_k2",
+  "selection_status": "selected_descriptive",
+  "algorithm": "kmeans",
+  "k": 2,
+  "features": [
+    "mean_glucose_mg_dl",
+    "sd_glucose_mg_dl",
+    "mean_absolute_change_15min_mg_dl",
+    "day_minus_night_glucose_mg_dl"
+  ],
+  "scaling": "StandardScaler fit on eligible development participant table",
+  "estimator_parameters": {
+    "algorithm": "lloyd",
+    "copy_x": true,
+    "init": "k-means++",
+    "max_iter": 300,
+    "n_clusters": 2,
+    "n_init": 50,
+    "random_state": 42,
+    "tol": 0.0001,
+    "verbose": 0
+  },
+  "scaler_parameters": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "imputation": "none",
+  "participants": 80,
+  "scope": "development-only descriptive patterns, not diagnoses",
+  "cluster_sizes": {
+    "0": 33,
+    "1": 47
+  },
+  "combined_rank": 1.0,
+  "pattern_labels": {
+    "1": "pattern_1_ordered_by_mean_glucose",
+    "0": "pattern_2_ordered_by_mean_glucose"
+  },
+  "candidate_model_path": "models/member4/clustering_candidates/shanghai_kmeans_k2.joblib",
+  "candidate_model_sha256": "6190768b5ce7e2233cfd7ebef05d1cafacf8bfe546b006cb3ae3803b26422ba9",
+  "software_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "python": "3.13.15",
+  "stability_freeze_sha256": "bdb37088bda59d5b04a0b7ddd90e2114e41e66bf5c817e3f4437d5128efdb045",
+  "competing_candidates": [
+    "shanghai_kmeans_k3",
+    "shanghai_agglomerative_ward_k2",
+    "shanghai_agglomerative_ward_k3"
+  ],
+  "stability_summary": {
+    "dataset": "shanghai",
+    "candidate_id": "shanghai_kmeans_k2",
+    "algorithm": "kmeans",
+    "k": 2,
+    "silhouette": 0.3678616776562217,
+    "davies_bouldin": 1.0559310824350854,
+    "min_cluster_size": 33,
+    "cluster_sizes": "{\"0\": 33, \"1\": 47}",
+    "small_cluster_warning": false,
+    "subsample_median_ari": 1.0,
+    "subsample_p10_ari": 0.9374536795038888,
+    "subsample_min_ari": 0.8184523809523809,
+    "subsample_small_cluster_fraction": 0.0,
+    "feature_median_ari": 0.6764168834895581,
+    "feature_min_ari": 0.6350148046638602,
+    "coverage_median_ari": 0.9749872150642613,
+    "coverage_min_ari": 0.9499744301285228,
+    "coverage_min_participants": 76,
+    "fold_omission_median_ari": 1.0,
+    "fold_omission_min_ari": 0.8769481583867167,
+    "multi_start_median_ari": 1.0,
+    "single_start_min_ari": 1.0,
+    "max_standardized_profile_contrast": 1.6091847269587347,
+    "invalid_runs": 0,
+    "passes_heuristics": true,
+    "failed_checks": "",
+    "combined_rank": 1.0,
+    "rank_silhouette": 1.0,
+    "rank_davies_bouldin": 1.0,
+    "rank_subsample_median_ari": 1.0,
+    "rank_feature_median_ari": 1.0,
+    "rank_coverage_median_ari": 1.0
+  },
+  "caution": "Perturbation stability does not establish discrete biological types or clinical validity"
+}

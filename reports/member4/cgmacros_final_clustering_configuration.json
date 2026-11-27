@@ -1,0 +1,92 @@
+{
+  "dataset": "cgmacros",
+  "selected_candidate_id": "cgmacros_kmeans_k2",
+  "descriptive_reference_candidate_id": "cgmacros_kmeans_k2",
+  "selection_status": "selected_descriptive",
+  "algorithm": "kmeans",
+  "k": 2,
+  "features": [
+    "mean_glucose_mg_dl",
+    "sd_glucose_mg_dl",
+    "day_minus_night_glucose_mg_dl"
+  ],
+  "scaling": "StandardScaler fit on eligible development participant table",
+  "estimator_parameters": {
+    "algorithm": "lloyd",
+    "copy_x": true,
+    "init": "k-means++",
+    "max_iter": 300,
+    "n_clusters": 2,
+    "n_init": 50,
+    "random_state": 42,
+    "tol": 0.0001,
+    "verbose": 0
+  },
+  "scaler_parameters": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "imputation": "none",
+  "participants": 35,
+  "scope": "development-only descriptive patterns, not diagnoses",
+  "cluster_sizes": {
+    "0": 25,
+    "1": 10
+  },
+  "combined_rank": 1.2,
+  "pattern_labels": {
+    "0": "pattern_1_ordered_by_mean_glucose",
+    "1": "pattern_2_ordered_by_mean_glucose"
+  },
+  "candidate_model_path": "models/member4/clustering_candidates/cgmacros_kmeans_k2.joblib",
+  "candidate_model_sha256": "f1743c9c5116f8efcd2b0fd0e30fc0b87fa3cc327d9f463d0f1907544b7171d7",
+  "software_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "python": "3.13.15",
+  "stability_freeze_sha256": "bdb37088bda59d5b04a0b7ddd90e2114e41e66bf5c817e3f4437d5128efdb045",
+  "competing_candidates": [
+    "cgmacros_kmeans_k3",
+    "cgmacros_agglomerative_ward_k2",
+    "cgmacros_agglomerative_ward_k3"
+  ],
+  "stability_summary": {
+    "dataset": "cgmacros",
+    "candidate_id": "cgmacros_kmeans_k2",
+    "algorithm": "kmeans",
+    "k": 2,
+    "silhouette": 0.5303512939187143,
+    "davies_bouldin": 0.7640764415167763,
+    "min_cluster_size": 10,
+    "cluster_sizes": "{\"0\": 25, \"1\": 10}",
+    "small_cluster_warning": false,
+    "subsample_median_ari": 1.0,
+    "subsample_p10_ari": 0.852099817407182,
+    "subsample_min_ari": 0.8468809073724007,
+    "subsample_small_cluster_fraction": 0.0,
+    "feature_median_ari": 0.7755615248328285,
+    "feature_min_ari": 0.7723478260869565,
+    "coverage_median_ari": 0.9408410340390689,
+    "coverage_min_ari": 0.8816820680781378,
+    "coverage_min_participants": 35,
+    "fold_omission_median_ari": 1.0,
+    "fold_omission_min_ari": 0.852099817407182,
+    "multi_start_median_ari": 1.0,
+    "single_start_min_ari": 0.8816820680781378,
+    "max_standardized_profile_contrast": 1.9222853552611567,
+    "invalid_runs": 0,
+    "passes_heuristics": true,
+    "failed_checks": "",
+    "combined_rank": 1.2,
+    "rank_silhouette": 1.0,
+    "rank_davies_bouldin": 1.0,
+    "rank_subsample_median_ari": 1.0,
+    "rank_feature_median_ari": 1.0,
+    "rank_coverage_median_ari": 2.0
+  },
+  "caution": "Perturbation stability does not establish discrete biological types or clinical validity"
+}

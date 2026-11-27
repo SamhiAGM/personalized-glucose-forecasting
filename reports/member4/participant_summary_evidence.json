@@ -1,0 +1,159 @@
+{
+  "plan": {
+    "version": 1,
+    "primary_features": [
+      "mean_glucose_mg_dl",
+      "sd_glucose_mg_dl",
+      "mean_absolute_change_15min_mg_dl",
+      "day_minus_night_glucose_mg_dl"
+    ],
+    "nominal_step_minutes": {
+      "shanghai": 15,
+      "cgmacros": 1
+    },
+    "minimum_observed_slot_hours": 48,
+    "maximum_invalid_glucose_fraction": 0.05,
+    "minimum_valid_15min_pairs": 48,
+    "minimum_valid_pair_fraction": 0.8,
+    "minimum_day_hours_per_paired_date": 4,
+    "minimum_night_hours_per_paired_date": 4,
+    "minimum_paired_dates": 2,
+    "duplicate_timestamp_policy": "exclude entire participant; never silently deduplicate",
+    "invalid_timestamp_policy": "exclude entire participant",
+    "invalid_glucose_policy": "finite and strictly positive; invalid values remain gaps, no interpolation",
+    "primary_missingness_policy": "complete-case participants only; record all exclusion reasons; no imputation",
+    "daytime": "06:00 <= recorded clock time < 18:00",
+    "meal_window_minutes": {
+      "baseline_start": -15,
+      "baseline_end": 0,
+      "response_end": 120
+    },
+    "meal_minimum_valid_events_per_participant": 5,
+    "meal_minimum_eligible_participant_fraction": 0.8,
+    "meal_response_features": [
+      "meal_mean_increment_0_120_mg_dl",
+      "meal_peak_increment_0_120_mg_dl"
+    ],
+    "seed": 42,
+    "sensitivity_plan": [
+      "Stricter coverage: >=96 observed-slot hours and >=3 paired day/night dates; report excluded participants before clustering.",
+      "Replace SD with CV or IQR one at a time; never append both as additional primary variability dimensions.",
+      "Repeat participant profiles on dates with >=20 observed-slot hours, weighting retained dates equally; require >=2 such dates and disclose coverage losses.",
+      "Inspect association of each feature with observed coverage, retained-row count and gap fraction; report selection sensitivity without optimizing for cluster separation.",
+      "If meal response qualifies, evaluate as a separate secondary configuration on a clearly documented common eligible subset; do not fill unavailable responses with zero."
+    ]
+  },
+  "plan_sha256": "c66034013d2b0697558527a4012fcbbcdf198dc5ab69e5f7edfd25bf7fa8029d",
+  "script_sha256": "85c0496fd78bd689c7bcdb83b324f14c412fc7cd05cb473a49464721b1803059",
+  "datasets": [
+    {
+      "dataset": "shanghai",
+      "total_development_participants": 80,
+      "eligible_participants": 80,
+      "excluded_participants": 0,
+      "exclusion_reason_counts": {},
+      "primary_features": [
+        "mean_glucose_mg_dl",
+        "sd_glucose_mg_dl",
+        "mean_absolute_change_15min_mg_dl",
+        "day_minus_night_glucose_mg_dl"
+      ],
+      "dropped_redundant_candidates": [],
+      "locked_rows_filtered_by_loader": 19924,
+      "valid_change_pairs": 91727,
+      "gaps_over_twice_nominal": 17,
+      "backwards_steps_sorted": 2,
+      "observed_slot_hours_range": [
+        60.25,
+        926.5
+      ],
+      "paired_dates_range": [
+        2,
+        39
+      ],
+      "stricter_coverage_participants": 76,
+      "primary_missing_cells": 0,
+      "meal_recorded_events": 3090,
+      "meal_valid_events": 2755,
+      "meal_rejected_overlap": 280,
+      "meal_rejected_window": 55,
+      "meal_participants_with_minimum_events": 80,
+      "meal_participant_fraction": 1.0,
+      "secondary_meal_set_created": true,
+      "clinical_inconsistent_participant_feature_pairs": 9
+    },
+    {
+      "dataset": "cgmacros",
+      "total_development_participants": 36,
+      "eligible_participants": 35,
+      "excluded_participants": 1,
+      "exclusion_reason_counts": {
+        "insufficient_observed_slot_hours": 1,
+        "insufficient_gap_free_pair_fraction": 1,
+        "insufficient_paired_day_night_dates": 1
+      },
+      "primary_features": [
+        "mean_glucose_mg_dl",
+        "sd_glucose_mg_dl",
+        "day_minus_night_glucose_mg_dl"
+      ],
+      "dropped_redundant_candidates": [
+        {
+          "feature": "mean_absolute_change_15min_mg_dl",
+          "correlated_with": [
+            "sd_glucose_mg_dl"
+          ],
+          "correlations": {
+            "sd_glucose_mg_dl": 0.906629454854045
+          }
+        }
+      ],
+      "locked_rows_filtered_by_loader": 143835,
+      "valid_change_pairs": 532186,
+      "gaps_over_twice_nominal": 735,
+      "backwards_steps_sorted": 0,
+      "observed_slot_hours_range": [
+        30.683333333333334,
+        292.25
+      ],
+      "paired_dates_range": [
+        1,
+        13
+      ],
+      "stricter_coverage_participants": 35,
+      "primary_missing_cells": 0,
+      "meal_recorded_events": 1358,
+      "meal_valid_events": 973,
+      "meal_rejected_overlap": 369,
+      "meal_rejected_window": 16,
+      "meal_participants_with_minimum_events": 35,
+      "meal_participant_fraction": 1.0,
+      "secondary_meal_set_created": true,
+      "clinical_inconsistent_participant_feature_pairs": 0
+    }
+  ],
+  "redundancy_refinement": {
+    "stage": "After candidate construction and coverage inspection; before any clustering fits",
+    "original_plan_preserved": "clustering_feature_plan.json",
+    "reason": "Candidate CGMacros SD and 15-minute absolute change have Pearson r=0.906629454854045; retaining both would substantially repeat variability weighting.",
+    "rule": "Greedy retained-feature selection: mean, SD, day/night pattern, then change; drop a later feature if its absolute Pearson correlation with any already retained feature exceeds 0.90. Preserve original candidate order in final output.",
+    "priority": [
+      "mean_glucose_mg_dl",
+      "sd_glucose_mg_dl",
+      "day_minus_night_glucose_mg_dl",
+      "mean_absolute_change_15min_mg_dl"
+    ],
+    "absolute_pearson_threshold": 0.9,
+    "selection_scope": "Eligible development participant summaries only; no targets, model errors, cluster labels or separation scores",
+    "sensitivity": "For CGMacros, replace SD with 15-minute change in a separate dynamics configuration; also compare the original four-feature candidate set. Treat these as sensitivity analyses, not extra primary dimensions."
+  },
+  "refinement_sha256": "aaa9492cfec39f107c15f54f9417be3792f124ae9e8b4c063e9dead11c1e374a",
+  "protected_files": 252,
+  "protected_changes": 0,
+  "cached_files": 20,
+  "cached_changes": 0,
+  "model_fits": 0,
+  "clustering_fits": 0,
+  "predictions": 0,
+  "locked_test_measurements_analyzed": 0
+}

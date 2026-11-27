@@ -1,0 +1,4 @@
+,mean_glucose_mg_dl,sd_glucose_mg_dl,day_minus_night_glucose_mg_dl
+mean_glucose_mg_dl,1.0,0.8385790986202081,0.39936413705999935
+sd_glucose_mg_dl,0.8385790986202081,1.0,0.49114290951958234
+day_minus_night_glucose_mg_dl,0.39936413705999935,0.49114290951958234,1.0

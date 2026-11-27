@@ -1,0 +1,75 @@
+{
+  "datasets": [
+    {
+      "dataset": "shanghai",
+      "participants": 80,
+      "features": [
+        "mean_glucose_mg_dl",
+        "sd_glucose_mg_dl",
+        "mean_absolute_change_15min_mg_dl",
+        "day_minus_night_glucose_mg_dl"
+      ],
+      "cluster_names": {
+        "1": "Lower average glucose pattern",
+        "0": "Higher average glucose pattern"
+      },
+      "counts": {
+        "1": 47,
+        "0": 33
+      },
+      "pca_explained_variance_ratio": [
+        0.6615841162573518,
+        0.1698408234925912
+      ],
+      "pca_total_variance": 0.831424939749943,
+      "pca_solver": "full",
+      "pca_fits": 1,
+      "clustering_refits": 0,
+      "predictive_model_calls": 0,
+      "selected_configuration_sha256": "d96f6a5b037d509af19bfda06d4ed844d13011491eaffb4f1dcfe6f73def9d90",
+      "selected_model_sha256": "6190768b5ce7e2233cfd7ebef05d1cafacf8bfe546b006cb3ae3803b26422ba9"
+    },
+    {
+      "dataset": "cgmacros",
+      "participants": 35,
+      "features": [
+        "mean_glucose_mg_dl",
+        "sd_glucose_mg_dl",
+        "day_minus_night_glucose_mg_dl"
+      ],
+      "cluster_names": {
+        "0": "Lower average glucose pattern",
+        "1": "Higher average glucose pattern"
+      },
+      "counts": {
+        "0": 25,
+        "1": 10
+      },
+      "pca_explained_variance_ratio": [
+        0.7254214826645048,
+        0.22307286074854252
+      ],
+      "pca_total_variance": 0.9484943434130473,
+      "pca_solver": "full",
+      "pca_fits": 1,
+      "clustering_refits": 0,
+      "predictive_model_calls": 0,
+      "selected_configuration_sha256": "16dafde4e440716118656743a893b7c568f27ec4ebb8b1f9778c96586c173586",
+      "selected_model_sha256": "f1743c9c5116f8efcd2b0fd0e30fc0b87fa3cc327d9f463d0f1907544b7171d7"
+    }
+  ],
+  "source_files": 252,
+  "source_changes": 0,
+  "cached_files": 40,
+  "cached_changes": 0,
+  "fixed_assignment_changes": 0,
+  "final_test_predictions": 0,
+  "clustering_refits": 0,
+  "predictive_models_rerun": 0,
+  "figures_per_dataset": 5,
+  "formats": [
+    "png",
+    "svg"
+  ],
+  "identifier_policy": "No participant IDs in any figure; exact coordinates and clinical joins are local-only"
+}

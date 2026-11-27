@@ -1,0 +1,28 @@
+[
+  {
+    "dataset": "shanghai",
+    "frontier": [
+      "shanghai_kmeans_k2",
+      "shanghai_agglomerative_ward_k2"
+    ],
+    "preliminary_review_anchors": [
+      "shanghai_kmeans_k2",
+      "shanghai_agglomerative_ward_k2"
+    ],
+    "selection_final": false,
+    "reason": "non-small/non-imbalanced silhouette/DBI frontier, then lowest k; stability and profiles pending"
+  },
+  {
+    "dataset": "cgmacros",
+    "frontier": [
+      "cgmacros_kmeans_k2",
+      "cgmacros_agglomerative_ward_k2"
+    ],
+    "preliminary_review_anchors": [
+      "cgmacros_kmeans_k2",
+      "cgmacros_agglomerative_ward_k2"
+    ],
+    "selection_final": false,
+    "reason": "non-small/non-imbalanced silhouette/DBI frontier, then lowest k; stability and profiles pending"
+  }
+]

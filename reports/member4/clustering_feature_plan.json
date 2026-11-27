@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "primary_features": ["mean_glucose_mg_dl", "sd_glucose_mg_dl", "mean_absolute_change_15min_mg_dl", "day_minus_night_glucose_mg_dl"],
+  "nominal_step_minutes": {"shanghai": 15, "cgmacros": 1},
+  "minimum_observed_slot_hours": 48,
+  "maximum_invalid_glucose_fraction": 0.05,
+  "minimum_valid_15min_pairs": 48,
+  "minimum_valid_pair_fraction": 0.8,
+  "minimum_day_hours_per_paired_date": 4,
+  "minimum_night_hours_per_paired_date": 4,
+  "minimum_paired_dates": 2,
+  "duplicate_timestamp_policy": "exclude entire participant; never silently deduplicate",
+  "invalid_timestamp_policy": "exclude entire participant",
+  "invalid_glucose_policy": "finite and strictly positive; invalid values remain gaps, no interpolation",
+  "primary_missingness_policy": "complete-case participants only; record all exclusion reasons; no imputation",
+  "daytime": "06:00 <= recorded clock time < 18:00",
+  "meal_window_minutes": {"baseline_start": -15, "baseline_end": 0, "response_end": 120},
+  "meal_minimum_valid_events_per_participant": 5,
+  "meal_minimum_eligible_participant_fraction": 0.8,
+  "meal_response_features": ["meal_mean_increment_0_120_mg_dl", "meal_peak_increment_0_120_mg_dl"],
+  "seed": 42,
+  "sensitivity_plan": [
+    "Stricter coverage: >=96 observed-slot hours and >=3 paired day/night dates; report excluded participants before clustering.",
+    "Replace SD with CV or IQR one at a time; never append both as additional primary variability dimensions.",
+    "Repeat participant profiles on dates with >=20 observed-slot hours, weighting retained dates equally; require >=2 such dates and disclose coverage losses.",
+    "Inspect association of each feature with observed coverage, retained-row count and gap fraction; report selection sensitivity without optimizing for cluster separation.",
+    "If meal response qualifies, evaluate as a separate secondary configuration on a clearly documented common eligible subset; do not fill unavailable responses with zero."
+  ]
+}

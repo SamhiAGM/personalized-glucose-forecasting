@@ -1,0 +1,88 @@
+{
+  "plan": {
+    "scope": "Exploratory development-only stability; no predictive validation or final-test assignments",
+    "candidate_k": [
+      2,
+      3
+    ],
+    "algorithms": [
+      "kmeans",
+      "agglomerative_ward"
+    ],
+    "initialization": {
+      "single_start_seeds": 50,
+      "multi_start_seeds": 20,
+      "multi_start_n_init": 50
+    },
+    "subsampling": {
+      "repeats": 100,
+      "fraction": 0.8,
+      "replacement": false,
+      "scaler_refit": "StandardScaler fit separately inside each subsample; no transform fitted on omitted participants",
+      "pairwise": "Consecutive subsample solutions compared only on shared IDs; reference solution restricted to sampled IDs"
+    },
+    "seed": 42,
+    "feature_scenarios": [
+      "replace_sd_with_cv",
+      "replace_sd_with_iqr",
+      "omit_day_night",
+      "robust_scaling",
+      "Shanghai_omit_dynamics",
+      "CGMacros_add_dynamics",
+      "CGMacros_replace_sd_with_dynamics",
+      "add_mean_meal_response",
+      "add_peak_meal_response"
+    ],
+    "coverage_scenarios": [
+      "strict_96hours_3paired_dates",
+      "complete_days_equal_weight"
+    ],
+    "complete_day_definition": ">=20 valid observed-slot hours per recorded date; >=2 such dates per participant; equal date weight, equal observation weight within date; no gaps filled",
+    "fold_omissions": "Five existing development validation-fold ID groups omitted in turn; refit scaler on remaining eligible participants; compare on remaining shared IDs; descriptive omission sensitivity only",
+    "small_cluster_rule": "fewer than max(3, ceil(0.05 * current sample participants))",
+    "heuristic_final_eligibility": {
+      "silhouette_min": 0.25,
+      "subsample_median_ari_min": 0.75,
+      "subsample_p10_ari_min": 0.5,
+      "subsample_small_cluster_fraction_max": 0.1,
+      "feature_median_ari_min": 0.6,
+      "coverage_median_ari_min": 0.6,
+      "multi_start_median_ari_min": 0.9,
+      "profile_max_standardized_mean_contrast_min": 0.5
+    },
+    "selection": "Retain all evidence. Among no-small-cluster candidates passing heuristics, average ranks for silhouette (descending), DBI (ascending), subsample median ARI (descending), feature median ARI (descending), coverage median ARI (descending). Prefer lowest mean rank, then smaller k, then kmeans. If none pass, save no endorsed final solution and a tentative descriptive reference only. Heuristics are exploratory, not significance tests.",
+    "uncertainty": "Overlapping subsamples and folds are dependent; quantiles/ranges describe perturbations, not confidence intervals. Feature/scaling perturbations change the clustering question. No unseen-participant prediction by Agglomerative.",
+    "profile_interpretation": "Compare original-unit and standardized feature means; name patterns neutrally. No clinical variables, targets, predictions or errors for selection."
+  },
+  "input_sha256": {
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\reports\\member4\\clustering_stability_plan.json": "d8b88cfd45875e6e4b26a5af7a158b90ced5d18990dc81b7779b1876e214454f",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\notebooks\\member4\\cluster_stability.py": "ac14d466b1ab3802b29e90dced04da06a36a5efa8bc5aee79a0042d22107e4f4",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\reports\\member4\\clustering_candidate_freeze.json": "1b79a0e911de22d21b82c45e0db7cec8c0992e6ce0fc3207aeadfbbadce3e993",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\reports\\member4\\participant_summary_evidence.json": "4d78d3c33dd6ca6e12e5dde6037dfaa9a0486bef2dc905b8585277e6b341db5a",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\cgmacros_all_participant_features.local.csv": "8f14216b00a53c9d35e704c20e3a896bffee793a8b75b0206b9166ffd102d4db",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\cgmacros_clinical_descriptions.local.csv": "52772c6917e6ba255d7128a8b2de1504ce286ec93d36ce5c04063512f93a57e1",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\cgmacros_coverage_exclusions.local.csv": "1c0bb8d31fd7d75ba5eadaaeb4984f74030d597247cffef305251fe4786a6930",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\cgmacros_meal_response_screen.local.csv": "1b7b84e1928ae65c77c47596cf044701b887ed29cc579b1c5e98c52ed2f6a2ce",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\cgmacros_primary_features.local.csv": "891734964f99d4e0b4cfdb9c22cac9811a63fd7fa00c09f36169130ab033ff19",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\cgmacros_secondary_meal_features.local.csv": "7f7115596bf38242d29353daf157e2d5576184b65fff0b4439df72d0f24fae2f",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\shanghai_all_participant_features.local.csv": "dd0ff62a31d9c63b3d6f7b1124cb5fe29eef226080ed7a354b14cc560e7157d4",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\shanghai_clinical_descriptions.local.csv": "b2905a206d01dcbd9758aa3a034513e5046915a6a70636bab4e320cf0506a557",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\shanghai_coverage_exclusions.local.csv": "6e4e4b82c2c6a83298550a53f8b95872c22ed4ec954bf6f7f466427b16afd2be",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\shanghai_meal_response_screen.local.csv": "64ca0efefc1b08a5f95e793a6e7d9ae319b05a14580fff4201a762f781948162",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\shanghai_primary_features.local.csv": "dd0ff62a31d9c63b3d6f7b1124cb5fe29eef226080ed7a354b14cc560e7157d4",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering_features\\shanghai_secondary_meal_features.local.csv": "5f0f1a328b4155db37975bc9507ffd49d0577454d6f4cd178d9a1318592b1cd3",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering\\cgmacros_candidate_assignments.local.csv": "6d0dfd9161e6a0916eea11da5fcd56d16f368a639c664cadd899d7aeb213c2b7",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering\\cgmacros_standardized_inputs.local.csv": "b9b8f229bfc4d1ea3728bd63b50a3f18672dfea6f22b6e5241bfac0ad2312160",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering\\shanghai_candidate_assignments.local.csv": "293833600992f856b7b6c93da2ffe75e66ef746efdc614d0d2e8042fc01aacee",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering\\shanghai_standardized_inputs.local.csv": "5128f8186db1067c6c1d7207a47c51f84c4aa791201d097924baf5d2d2668dcc",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering\\cgmacros_candidate_scores.csv": "98015a80836e501659d5925538c3cc6a7103c64bf53710caf0b28cea59e02ece",
+    "C:\\Users\\mssmo\\Documents\\glucose\\personalized-glucose-forecasting\\results\\member4\\clustering\\shanghai_candidate_scores.csv": "72f3b868842614f19754375b02a0eff0d890e4dde7ea456b97db8e631c2a5c7c",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\data\\processed\\shanghai_ml_ready.csv": "0707e4f26bd98d7307a3a30ec335f11d5085820331c0b5a7a20b9f800861d99e",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\reports\\modeling\\shanghai_split.csv": "b60e9d17843002765564bdec4f801f15439351734ab74cedcd63aeb669bdf221",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\reports\\modeling\\shanghai_development_folds.csv": "7962ba153d3bc365870fcd80680d78a61093adc3b12ae57e6025d0fd386c568e",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\data\\processed\\cgmacros_ml_ready.csv": "5b16732a8c6dc2f870f352de6f442f4349dafe6d5ea552c88ea388cb1a5931a9",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\reports\\modeling\\cgmacros_split.csv": "5b7eb0f3668bce250cf02d8ae63c980ad8269064236f107cc55accce8d438659",
+    "C:\\Users\\mssmo\\Documents\\glucose\\Smart_Glucose_Work\\reports\\modeling\\cgmacros_development_folds.csv": "0b636db2c567f25a5978b24498e5d3a07688dc6ef276a374fbe07990636829e9"
+  },
+  "fits_performed": 0
+}

@@ -1,0 +1,8 @@
+# Keep the new readiness package byte-stable without changing historical files.
+.gitattributes text eol=lf
+tools/member4_readiness/** text eol=lf
+reports/member4/project_readiness_addendum.md text eol=lf
+reports/member4/readiness_stage_manifest.csv text eol=lf
+reports/member4/development_replay_report.md text eol=lf
+reports/member4/development_replay_manifest.csv text eol=lf
+results/member4/development_replay/** text eol=lf

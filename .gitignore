@@ -1,5 +1,6 @@
 # Python virtual environments
 .venv/
+.venv-member4/
 venv/
 env/
 
@@ -8,24 +9,28 @@ __pycache__/
 *.py[cod]
 *.pyo
 
-# Raw datasets - never push
+# Raw datasets and generated processed data
 data/raw/
-
-# Generated processed datasets
 data/processed/*.csv
 data/processed/*.xlsx
 data/processed/*.xls
 
-# Jupyter temporary files
+# Jupyter, editor and operating-system files
 .ipynb_checkpoints/
-
-# VS Code
 .vscode/
-
-# OS files
 .DS_Store
 Thumbs.db
 
-# Temporary files
+# Secrets and temporary files
+.env
 *.tmp
 *.log
+
+# Member 4 participant-linked local outputs
+results/member4/**/*.local.csv
+
+# Member 4 fitted-model caches
+models/member4/
+
+# SHAP row-level arrays and local explanation figures
+results/member4/shap/local/

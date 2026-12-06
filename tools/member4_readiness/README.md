@@ -31,3 +31,15 @@ The snapshot contains private local evidence and model caches needed for complet
 - Fresh Member 4 clustering computation needs a new path-specific freeze lineage. The current tool only verifies saved evidence.
 
 Never commit local workspaces, logs, participant-linked selections or caches. This module has no final-test execution path.
+
+## Bounded development replay
+
+After the verification gate passes, the separately invoked replay can recompute development metrics, two predeclared Ridge subset checks, participant summaries and cached clustering diagnostics:
+
+```powershell
+python -B tools/member4_readiness/replay_development.py --workspace $workspace
+```
+
+This explicitly performs two small subset fits and two display-only PCA fits; it is not verification-only. It reuses ten Ridge fold caches, four original trees and existing clustering labels instead of repeating expensive searches/permutation/stability fits. It writes timestamped private runs outside the repository. Do not copy their contents into Git. The original source, snapshot, folds, freezes and assignments are hash-checked and remain unchanged. No final-test execution exists.
+
+The recorded local replay passed; aggregate comparisons are in `results/member4/development_replay/` and its scope/limitations are in `reports/member4/development_replay_report.md`. Raw preprocessing and authoritative-notebook provenance remain blocked. A documented failed attempt arose from empty-string pandas dtypes, not different exclusions; the successful attempt reused the already-computed first subset fit. A recovery directory can be explicitly supplied with `--reuse-subset-root` only for that reviewed Shanghai subset.

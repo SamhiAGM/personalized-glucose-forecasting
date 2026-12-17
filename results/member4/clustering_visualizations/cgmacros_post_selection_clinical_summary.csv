@@ -1,0 +1,13 @@
+cluster,pattern,feature,unit,statistic,valid_participants,summary,qualification
+0,Lower average glucose pattern,participant_age,years,"median [Q1,Q3]",25,"48.00 [34.00, 54.00]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+1,Higher average glucose pattern,participant_age,years,"median [Q1,Q3]",10,"55.00 [47.50, 59.50]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+0,Lower average glucose pattern,participant_sex_code,categorical,Female,25,16 (64.0%),All categories suppressed across both patterns when any nonzero cell has n<5; no tests
+0,Lower average glucose pattern,participant_sex_code,categorical,Male,25,9 (36.0%),All categories suppressed across both patterns when any nonzero cell has n<5; no tests
+1,Higher average glucose pattern,participant_sex_code,categorical,Female,10,5 (50.0%),All categories suppressed across both patterns when any nonzero cell has n<5; no tests
+1,Higher average glucose pattern,participant_sex_code,categorical,Male,10,5 (50.0%),All categories suppressed across both patterns when any nonzero cell has n<5; no tests
+0,Lower average glucose pattern,participant_bmi,kg/m^2,"median [Q1,Q3]",25,"29.16 [24.34, 36.43]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+1,Higher average glucose pattern,participant_bmi,kg/m^2,"median [Q1,Q3]",10,"30.83 [29.06, 33.73]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+0,Lower average glucose pattern,hba1c_lab,dataset laboratory unit,"median [Q1,Q3]",25,"5.60 [5.30, 5.90]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+1,Higher average glucose pattern,hba1c_lab,dataset laboratory unit,"median [Q1,Q3]",10,"7.00 [6.45, 7.20]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+0,Lower average glucose pattern,fasting_glucose_lab,dataset laboratory unit,"median [Q1,Q3]",25,"102.00 [96.00, 109.00]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+1,Higher average glucose pattern,fasting_glucose_lab,dataset laboratory unit,"median [Q1,Q3]",10,"149.00 [140.50, 172.00]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests

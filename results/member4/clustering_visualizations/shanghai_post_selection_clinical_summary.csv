@@ -1,0 +1,13 @@
+cluster,pattern,feature,unit,statistic,valid_participants,summary,qualification
+0,Higher average glucose pattern,participant_age,years,"median [Q1,Q3]",33,"63.00 [57.00, 71.00]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+1,Lower average glucose pattern,participant_age,years,"median [Q1,Q3]",47,"63.00 [49.50, 67.00]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+0,Higher average glucose pattern,participant_sex,categorical,Female,33,14 (42.4%),All categories suppressed across both patterns when any nonzero cell has n<5; no tests
+0,Higher average glucose pattern,participant_sex,categorical,Male,33,19 (57.6%),All categories suppressed across both patterns when any nonzero cell has n<5; no tests
+1,Lower average glucose pattern,participant_sex,categorical,Female,47,25 (53.2%),All categories suppressed across both patterns when any nonzero cell has n<5; no tests
+1,Lower average glucose pattern,participant_sex,categorical,Male,47,22 (46.8%),All categories suppressed across both patterns when any nonzero cell has n<5; no tests
+0,Higher average glucose pattern,participant_bmi,kg/m^2,"median [Q1,Q3]",32,"23.13 [21.99, 24.60]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+1,Lower average glucose pattern,participant_bmi,kg/m^2,"median [Q1,Q3]",45,"24.31 [22.27, 26.37]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+0,Higher average glucose pattern,diabetes_duration_years,years,"median [Q1,Q3]",33,"10.00 [2.00, 16.00]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+1,Lower average glucose pattern,diabetes_duration_years,years,"median [Q1,Q3]",45,"4.00 [0.58, 10.00]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+0,Higher average glucose pattern,hba1c_mmol_mol,mmol/mol,"median [Q1,Q3]",30,"92.90 [71.04, 105.20]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests
+1,Lower average glucose pattern,hba1c_mmol_mol,mmol/mol,"median [Q1,Q3]",39,"55.20 [45.91, 78.15]",Only participant-consistent nonmissing values; inconsistent/missing values excluded; no tests

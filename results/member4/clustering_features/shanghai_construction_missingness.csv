@@ -1,0 +1,5 @@
+feature,missing_all_development_participants,missing_eligible_participants
+mean_glucose_mg_dl,0,0
+sd_glucose_mg_dl,0,0
+mean_absolute_change_15min_mg_dl,0,0
+day_minus_night_glucose_mg_dl,0,0

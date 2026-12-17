@@ -1,0 +1,9 @@
+feature,role,formula,unit,reason
+mean_glucose_mg_dl,primary_level,Arithmetic mean of finite positive observed current glucose,mg/dL,Overall observed glucose level
+sd_glucose_mg_dl,primary_variability,Sample SD (ddof=1) of finite positive observed current glucose,mg/dL,One primary overall variability measure
+mean_absolute_change_15min_mg_dl,Shanghai_primary_CGMacros_diagnostic_sensitivity,Mean absolute current minus 15-minute-prior observed glucose; exact 15-minute horizon and same uninterrupted nominal-cadence valid segment,mg/dL per 15-minute difference,Short-horizon change; no cross-gap differences; omitted from CGMacros primary after redundancy inspection
+day_minus_night_glucose_mg_dl,primary_clock_pattern,Mean across paired dates of (mean glucose 06:00-17:59 minus mean glucose 00:00-05:59 and 18:00-23:59); >=4 observed-slot hours in each period/date,mg/dL,Recorded-clock pattern with paired-date coverage
+cv_glucose_percent,diagnostic_or_SD_replacement,100 * sample SD / mean when mean > 0,percent,Derived from mean/SD; excluded from primary predictors
+iqr_glucose_mg_dl,diagnostic_or_SD_replacement,"75th minus 25th percentile, pandas default linear interpolation",mg/dL,Alternative robust variability; excluded from primary predictors
+meal_mean_increment_0_120_mg_dl,conditional_secondary_only,"Mean across >=5 isolated complete meal windows of trapezoidal integral 0..120 min of (observed glucose - baseline mean[-15,0]) divided by 120",mg/dL,"Measured average post-event increment, not a meal indicator"
+meal_peak_increment_0_120_mg_dl,conditional_secondary_only,"Mean across >=5 qualifying windows of max(glucose[0,120] - baseline mean[-15,0])",mg/dL,Measured peak increment; check redundancy with average increment before secondary clustering

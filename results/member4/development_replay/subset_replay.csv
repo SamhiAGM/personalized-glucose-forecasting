@@ -1,0 +1,3 @@
+dataset,experiment,fold,train_participants,validation_participants,features,MAE,RMSE,R2,max_saved_metric_difference,fit_predict_seconds,recovered_from_prior_attempt,pilot_runtime_upper_bound_seconds,model_sha256
+shanghai,glucose_plus_meal,1,64,16,16,9.774900958520073,13.548970235844514,0.933878117050218,4.618527782440651e-14,,True,18.2998,da4851c61570bd438e192ac4b3c3904b3d3463f66b2c59e5263560d5c1285296
+cgmacros,glucose_only,1,29,7,12,8.265884786769396,12.38653662211667,0.9183203325189336,5.353939513952355e-12,1.2843806999735534,False,,d8fb8eef1103598cbce18064cf7eca1137c6607da64157a49f79514f7a3e63f7

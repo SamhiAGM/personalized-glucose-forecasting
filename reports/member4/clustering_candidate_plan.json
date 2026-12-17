@@ -1,0 +1,24 @@
+{
+  "scope": "Exploratory full-development descriptive participant clustering, separately per dataset",
+  "primary_features": {
+    "shanghai": ["mean_glucose_mg_dl", "sd_glucose_mg_dl", "mean_absolute_change_15min_mg_dl", "day_minus_night_glucose_mg_dl"],
+    "cgmacros": ["mean_glucose_mg_dl", "sd_glucose_mg_dl", "day_minus_night_glucose_mg_dl"]
+  },
+  "expected_participants": {"shanghai": 80, "cgmacros": 35},
+  "imputation": "none; use the previously eligible complete-case participant tables; fail on new missing/nonfinite values",
+  "scaling": "StandardScaler with_mean=true, with_std=true, ddof=0; fit separately on all eligible development participants, equal weight per participant",
+  "redundancy": "Preserve earlier documented refinement: exclude CV/IQR from primary; omit CGMacros change magnitude due to r>0.90 with SD. No additional feature selection during candidate scoring.",
+  "candidate_k": [2, 3, 4, 5, 6],
+  "kmeans": {"init": "k-means++", "n_init": 50, "random_state": 42, "max_iter": 300, "tol": 0.0001, "algorithm": "lloyd"},
+  "agglomerative": {"linkage": "ward", "metric": "euclidean", "connectivity": null, "compute_full_tree": true},
+  "small_cluster_rule": "warn when any cluster has fewer than max(3, ceil(0.05 * n_eligible)) participants; retain the candidate and all scores",
+  "small_cluster_thresholds": {"shanghai": 4, "cgmacros": 3},
+  "imbalance_warning": "warn if largest cluster exceeds 90% of eligible participants",
+  "metrics": {"silhouette": "Euclidean on complete standardized participant matrix; higher better", "davies_bouldin": "standardized matrix; lower better", "inertia": "K-Means only; supplementary within-dataset evidence; not compared across datasets"},
+  "preliminary_reasoning": "Show a silhouette/DBI Pareto frontier among valid non-small/non-imbalanced candidates. Identify the simplest k on that frontier as a preliminary review anchor, preserving all frontier alternatives. If none pass warnings, recommend no candidate. Do not declare a final configuration before stability analysis.",
+  "weak_separation_flag": "silhouette < 0.25; exploratory descriptive heuristic, not a universal cutoff or significance test",
+  "predictive_folds": "preserve assignments; no new train/test row split; scores here are descriptive, not predictive cross-validation",
+  "excluded_inputs": ["participant_id", "target_glucose_30min", "predictions", "prediction_errors", "clinical_variables", "meal_secondary_features", "coverage_metrics"],
+  "stability_status": "not assessed in this step",
+  "final_test": "locked and excluded"
+}

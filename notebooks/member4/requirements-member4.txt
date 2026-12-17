@@ -1,0 +1,10 @@
+# Direct Member 4 dependencies from the verified environment; Python 3.13.15
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+scipy==1.18.1
+shap==0.52.0
+threadpoolctl==3.7.0
+tzdata==2026.4

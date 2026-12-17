@@ -1,0 +1,13 @@
+{
+  "freeze_sha256": "bdb37088bda59d5b04a0b7ddd90e2114e41e66bf5c817e3f4437d5128efdb045",
+  "runs": 1196,
+  "valid_runs": 1196,
+  "original_source_files": 252,
+  "original_source_changes": 0,
+  "earlier_cache_files": 40,
+  "earlier_cache_changes": 0,
+  "final_test_assignments": 0,
+  "final_test_predictions": 0,
+  "predictive_folds_changed": false,
+  "scaler_refitted_inside_every_perturbation": true
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Exploratory development-only stability; no predictive validation or final-test assignments",
+  "candidate_k": [2, 3],
+  "algorithms": ["kmeans", "agglomerative_ward"],
+  "initialization": {"single_start_seeds": 50, "multi_start_seeds": 20, "multi_start_n_init": 50},
+  "subsampling": {"repeats": 100, "fraction": 0.8, "replacement": false, "scaler_refit": "StandardScaler fit separately inside each subsample; no transform fitted on omitted participants", "pairwise": "Consecutive subsample solutions compared only on shared IDs; reference solution restricted to sampled IDs"},
+  "seed": 42,
+  "feature_scenarios": ["replace_sd_with_cv", "replace_sd_with_iqr", "omit_day_night", "robust_scaling", "Shanghai_omit_dynamics", "CGMacros_add_dynamics", "CGMacros_replace_sd_with_dynamics", "add_mean_meal_response", "add_peak_meal_response"],
+  "coverage_scenarios": ["strict_96hours_3paired_dates", "complete_days_equal_weight"],
+  "complete_day_definition": ">=20 valid observed-slot hours per recorded date; >=2 such dates per participant; equal date weight, equal observation weight within date; no gaps filled",
+  "fold_omissions": "Five existing development validation-fold ID groups omitted in turn; refit scaler on remaining eligible participants; compare on remaining shared IDs; descriptive omission sensitivity only",
+  "small_cluster_rule": "fewer than max(3, ceil(0.05 * current sample participants))",
+  "heuristic_final_eligibility": {"silhouette_min": 0.25, "subsample_median_ari_min": 0.75, "subsample_p10_ari_min": 0.5, "subsample_small_cluster_fraction_max": 0.1, "feature_median_ari_min": 0.6, "coverage_median_ari_min": 0.6, "multi_start_median_ari_min": 0.9, "profile_max_standardized_mean_contrast_min": 0.5},
+  "selection": "Retain all evidence. Among no-small-cluster candidates passing heuristics, average ranks for silhouette (descending), DBI (ascending), subsample median ARI (descending), feature median ARI (descending), coverage median ARI (descending). Prefer lowest mean rank, then smaller k, then kmeans. If none pass, save no endorsed final solution and a tentative descriptive reference only. Heuristics are exploratory, not significance tests.",
+  "uncertainty": "Overlapping subsamples and folds are dependent; quantiles/ranges describe perturbations, not confidence intervals. Feature/scaling perturbations change the clustering question. No unseen-participant prediction by Agglomerative.",
+  "profile_interpretation": "Compare original-unit and standardized feature means; name patterns neutrally. No clinical variables, targets, predictions or errors for selection."
+}

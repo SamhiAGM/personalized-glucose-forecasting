@@ -1,0 +1,13 @@
+feature,coverage_variable,spearman_r
+mean_glucose_mg_dl,observed_slot_hours,0.04089922273493563
+mean_glucose_mg_dl,valid_pair_fraction,0.11042320005481453
+mean_glucose_mg_dl,paired_dates,-0.0510809444238797
+mean_glucose_mg_dl,input_rows,0.04089922273493563
+sd_glucose_mg_dl,observed_slot_hours,0.09426430445414959
+sd_glucose_mg_dl,valid_pair_fraction,0.08871932969921303
+sd_glucose_mg_dl,paired_dates,-0.033352851947356744
+sd_glucose_mg_dl,input_rows,0.09426430445414959
+day_minus_night_glucose_mg_dl,observed_slot_hours,-0.019189018885911582
+day_minus_night_glucose_mg_dl,valid_pair_fraction,0.2117079283809547
+day_minus_night_glucose_mg_dl,paired_dates,-0.16946854502981265
+day_minus_night_glucose_mg_dl,input_rows,-0.019189018885911582

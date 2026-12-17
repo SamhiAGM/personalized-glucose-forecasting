@@ -1,0 +1,10 @@
+{
+  "stage": "After candidate construction and coverage inspection; before any clustering fits",
+  "original_plan_preserved": "clustering_feature_plan.json",
+  "reason": "Candidate CGMacros SD and 15-minute absolute change have Pearson r=0.906629454854045; retaining both would substantially repeat variability weighting.",
+  "rule": "Greedy retained-feature selection: mean, SD, day/night pattern, then change; drop a later feature if its absolute Pearson correlation with any already retained feature exceeds 0.90. Preserve original candidate order in final output.",
+  "priority": ["mean_glucose_mg_dl", "sd_glucose_mg_dl", "day_minus_night_glucose_mg_dl", "mean_absolute_change_15min_mg_dl"],
+  "absolute_pearson_threshold": 0.9,
+  "selection_scope": "Eligible development participant summaries only; no targets, model errors, cluster labels or separation scores",
+  "sensitivity": "For CGMacros, replace SD with 15-minute change in a separate dynamics configuration; also compare the original four-feature candidate set. Treat these as sensitivity analyses, not extra primary dimensions."
+}

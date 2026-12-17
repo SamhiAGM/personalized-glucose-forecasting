@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "date": "2026-11-19",
+  "python": "3.13.15",
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "shap": "0.52.0",
+    "threadpoolctl": "3.7.0",
+    "tzdata": "2026.4"
+  },
+  "tests_passed": 36,
+  "protected": {
+    "protected_files": 252,
+    "protected_changes": 0,
+    "member3_report_entries": 63,
+    "member3_models": 10,
+    "known_member2_mismatches": [
+      "notebooks/04_asly_model_development.ipynb"
+    ]
+  },
+  "phase_manifests": [
+    {
+      "manifest": "reports/member4/clustering_candidate_output_manifest.csv",
+      "entries": 15,
+      "mismatches": 0
+    },
+    {
+      "manifest": "reports/member4/clustering_stability_output_manifest.csv",
+      "entries": 18,
+      "mismatches": 0
+    },
+    {
+      "manifest": "reports/member4/clustering_visualization_manifest.csv",
+      "entries": 32,
+      "mismatches": 0
+    },
+    {
+      "manifest": "reports/member4/participant_summary_output_manifest.csv",
+      "entries": 19,
+      "mismatches": 0
+    },
+    {
+      "manifest": "reports/member4/permutation_output_manifest.csv",
+      "entries": 35,
+      "mismatches": 0
+    },
+    {
+      "manifest": "reports/member4/ridge_analysis_output_manifest.csv",
+      "entries": 24,
+      "mismatches": 0
+    },
+    {
+      "manifest": "reports/member4/tree_shap_output_manifest.csv",
+      "entries": 79,
+      "mismatches": 0
+    }
+  ],
+  "participants": [
+    {
+      "dataset": "shanghai",
+      "development": 80,
+      "locked": 20,
+      "clustering_eligible": 80,
+      "excluded": 0,
+      "exclusion_reasons": [],
+      "features": [
+        "mean_glucose_mg_dl",
+        "sd_glucose_mg_dl",
+        "mean_absolute_change_15min_mg_dl",
+        "day_minus_night_glucose_mg_dl"
+      ],
+      "cluster_sizes": {
+        "0": 33,
+        "1": 47
+      },
+      "heldout_shap_rows": 1920
+    },
+    {
+      "dataset": "cgmacros",
+      "development": 36,
+      "locked": 9,
+      "clustering_eligible": 35,
+      "excluded": 1,
+      "exclusion_reasons": [
+        "insufficient_observed_slot_hours|insufficient_gap_free_pair_fraction|insufficient_paired_day_night_dates"
+      ],
+      "features": [
+        "mean_glucose_mg_dl",
+        "sd_glucose_mg_dl",
+        "day_minus_night_glucose_mg_dl"
+      ],
+      "cluster_sizes": {
+        "0": 25,
+        "1": 10
+      },
+      "heldout_shap_rows": 864
+    }
+  ],
+  "new_scientific_model_fits": 0,
+  "new_predictions": 0,
+  "final_test_evaluation": "NOT STARTED",
+  "known_provenance_exception": "Original modeling notebook hash mismatch remains disclosed",
+  "completion": "Member 4 development-only analysis: COMPLETE"
+}

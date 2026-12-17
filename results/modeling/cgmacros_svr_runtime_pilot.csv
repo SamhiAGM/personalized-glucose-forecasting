@@ -1,0 +1,2 @@
+dataset,model,validation_fold,C,epsilon,training_participants,training_rows,timing_validation_rows,full_validation_rows,support_vectors,sample_MAE,sample_RMSE,sample_R2,fit_seconds,sample_prediction_seconds,estimated_full_prediction_minutes
+CGMacros,SVR balanced runtime pilot,1,10.0,5.0,29,57841,5000,106468,26968,9.05030244243099,12.965679921163106,0.9104932908168926,147.85340939999878,18.22098360000018,6.466505606416064

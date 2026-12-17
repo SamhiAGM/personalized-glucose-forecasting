@@ -1,0 +1,9 @@
+setting,value
+target,target_glucose_30min
+prediction_horizon,30 minutes
+participant_split_seed,42
+final_test_fraction,0.2
+development_folds,5
+split_unit,participant_id
+final_test_evaluated,False
+cgmacros_svr_rows_per_participant,2000

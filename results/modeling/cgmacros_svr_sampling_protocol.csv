@@ -1,0 +1,7 @@
+stage,random_seed,maximum_rows_per_participant,training_participants,training_rows,validation_participants,validation_rows
+validation_fold_1,43,2000,29,57841,7,106468
+validation_fold_2,44,2000,29,57841,7,106800
+validation_fold_3,45,2000,29,57841,7,106335
+validation_fold_4,46,2000,29,57841,7,106486
+validation_fold_5,47,2000,28,56000,8,108146
+final_development_model,42,2000,36,71841,0,0

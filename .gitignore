@@ -34,3 +34,9 @@ models/member4/
 
 # SHAP row-level arrays and local explanation figures
 results/member4/shap/local/
+
+# Large or participant-linked modeling inputs and artifacts
+models/
+*.zip
+reports/modeling/*_split.csv
+reports/modeling/*_folds.csv

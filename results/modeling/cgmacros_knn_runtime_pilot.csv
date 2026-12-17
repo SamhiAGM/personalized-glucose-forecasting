@@ -1,0 +1,2 @@
+dataset,model,validation_fold,training_rows,timing_prediction_rows,full_validation_rows,fit_seconds,prediction_seconds,estimated_full_fold_prediction_minutes
+CGMacros,KNN runtime pilot,1,427767,1000,106468,2.8887883999998394,0.9732916999998906,1.727073678593139

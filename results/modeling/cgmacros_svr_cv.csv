@@ -1,0 +1,6 @@
+dataset,model,training_protocol,maximum_rows_per_participant,validation_fold,MAE,RMSE,R2
+CGMacros,SVR,participant-balanced subset,2000,1,9.07349420264598,13.000310324302392,0.9100250492611696
+CGMacros,SVR,participant-balanced subset,2000,2,8.317963461651699,12.019413148237776,0.894893507128413
+CGMacros,SVR,participant-balanced subset,2000,3,9.410496392019,14.24698664423196,0.8619733369191374
+CGMacros,SVR,participant-balanced subset,2000,4,7.727245349284089,10.89819263628202,0.8305962690051522
+CGMacros,SVR,participant-balanced subset,2000,5,12.202861938466242,19.124548181324123,0.8718893358217871
